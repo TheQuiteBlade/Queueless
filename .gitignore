@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Local user/session stores
+data/users.json
+data/sessions.json
+**/data/users.json
+**/data/sessions.json
+
+# Dependencies & build caches
+node_modules
+**/node_modules
+.wrangler
+**/.wrangler
+
+# OS files
+.DS_Store
+**/.DS_Store
