@@ -1,0 +1,10 @@
+{
+  "name": "queueless-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Queueless Family Digital Health web app with Phone.email OTP & MPIN one-time login",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

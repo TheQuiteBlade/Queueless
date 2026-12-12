@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#FFF0DC" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Queueless — Family Digital Health &amp; Zero-Queue Hospital Care</title>
+  <link rel="icon" type="image/png" href="logo-mark.png?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="/navigation.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="desktop-backdrop">
+    <!-- Phone App Shell -->
+    <div id="phone-shell" class="phone-shell auth-checking" aria-label="Queueless Health Application">
+      <!-- One-Time Login / Auth Gate -->
+      <section id="auth-gate" class="auth-gate hidden" aria-label="One-time login">
+        <div class="auth-hero">
+          <div class="auth-hero-top">
+            <div class="brand">
+              <div class="brand-logo"><img src="logo-mark.png?v=1" alt="Queueless logo" /></div>
+              <div>
+                <div class="brand-title" style="color:#fff">Queueless</div>
+              </div>
+            </div>
+            <button type="button" id="auth-lang-btn" class="auth-lang-btn" aria-label="Switch language">हिन्दी</button>
+          </div>
+          <p class="auth-hero-copy" data-i18n="auth_hero_copy">Sign in once for 24-hour family health &amp; zero-queue hospital access.</p>
+        </div>
+
+        <div class="auth-body">
+          <div id="auth-banner" class="auth-banner hidden" role="alert"></div>
+
+          <!-- Login View -->
+          <div id="auth-view-login" class="auth-panel">
+            <h1 class="auth-title" data-i18n="login_title">Login</h1>
+            <p class="muted" style="margin:0 0 14px" data-i18n="login_subtitle">Welcome back to your Queueless account!</p>
+
+            <form id="auth-login-form" class="auth-form" novalidate>
+              <div class="form-group">
+                <label for="auth-login-mobile" data-i18n="label_mobile">Mobile Number</label>
+                <input id="auth-login-mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" class="form-control" placeholder="10-digit Mobile Number" required />
+              </div>
+
+              <div class="form-group">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <label for="auth-login-mpin" data-i18n="label_mpin">Enter MPIN</label>
+                  <button type="button" id="auth-forgot-btn" class="auth-text-link" data-i18n="forgot_mpin">Forgot MPIN?</button>
+                </div>
+                <div class="input-with-eye">
+                  <input id="auth-login-mpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" class="form-control" placeholder="4-6 digit MPIN" required />
+                  <button type="button" id="auth-toggle-mpin" class="input-eye-btn" aria-label="Show or hide MPIN">👁</button>
+                </div>
+              </div>
+
+              <button type="submit" id="auth-login-submit" class="btn btn-primary btn-block" data-i18n="btn_login">Login</button>
+            </form>
+
+            <div class="auth-or"><span>OR</span></div>
+
+            <button type="button" id="auth-otp-btn" class="btn btn-outline btn-block" data-i18n="btn_login_otp">
+              📲 One-Time Login with Phone.email OTP
+            </button>
+
+            <p class="auth-switch-note">
+              <span data-i18n="new_on_queueless">New on Queueless?</span>
+              <button type="button" id="auth-go-register" class="auth-text-link-bold" data-i18n="register_here">Register Here</button>
+            </p>
+          </div>
+
+          <!-- Register View -->
+          <div id="auth-view-register" class="auth-panel hidden">
+            <button type="button" id="auth-back-login" class="auth-back-btn">← <span data-i18n="back_login">Back to Login</span></button>
+            <h1 class="auth-title" data-i18n="register_title">Register on Queueless</h1>
+            <p class="muted" style="margin:0 0 14px" data-i18n="register_subtitle">Set your MPIN, then verify your mobile number with Phone.email.</p>
+
+            <form id="auth-register-form" class="auth-form" novalidate>
+              <div class="auth-two-col">
+                <div class="form-group">
+                  <label for="auth-reg-first" data-i18n="label_first_name">First Name</label>
+                  <input id="auth-reg-first" type="text" class="form-control" placeholder="First Name" required />
+                </div>
+                <div class="form-group">
+                  <label for="auth-reg-last" data-i18n="label_last_name">Last Name</label>
+                  <input id="auth-reg-last" type="text" class="form-control" placeholder="Last Name" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="auth-reg-dob" data-i18n="label_dob">Date of Birth</label>
+                <div class="dob-field">
+                  <input id="auth-reg-dob" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" class="form-control" placeholder="DD-MM-YYYY" aria-describedby="auth-reg-dob-hint" required />
+                  <div class="dob-calendar">
+                    <span class="dob-calendar-icon" aria-hidden="true"></span>
+                    <input id="auth-reg-dob-picker" type="date" aria-label="Choose date of birth from calendar" />
+                  </div>
+                </div>
+                <small id="auth-reg-dob-hint" class="muted">Enter the date as DD-MM-YYYY.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="auth-reg-mpin" data-i18n="label_create_mpin">Create MPIN (4-6 digits)</label>
+                <input id="auth-reg-mpin" type="password" inputmode="numeric" maxlength="6" class="form-control" placeholder="4-6 digit MPIN" required />
+              </div>
+
+            </form>
+            <div id="pe-register-mount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky App Header -->
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-logo"><img src="logo-mark.png?v=1" alt="Queueless logo" /></div>
+            <div>
+              <div class="brand-title">Queueless</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <div id="header-lang-switch" class="header-lang-seg" role="group" aria-label="App language">
+              <button type="button" class="header-lang-opt active" data-header-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="header-lang-opt" data-header-lang="hi" aria-pressed="false">हिन्दी</button>
+            </div>
+            <button type="button" id="active-profile-btn" class="profile-pill" aria-expanded="false" aria-controls="profile-drawer" aria-label="Switch active family profile">
+              <span id="header-avatar" class="avatar-dot">AS</span>
+              <span class="profile-pill-text">
+                <span id="header-profile-name">Aarav Sharma</span>
+                <span id="header-profile-rel" class="profile-pill-rel">Self</span>
+              </span>
+              <svg class="profile-pill-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="profile-drawer" class="profile-drawer" aria-hidden="true">
+          <div id="profile-drawer-inner" class="profile-drawer-inner"></div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Viewport -->
+      <main id="main-content" class="app-main" tabindex="-1">
+        <!-- Views are rendered dynamically by app.js -->
+      </main>
+
+      <!-- Bottom Navigation (5 Tabs, >=44px touch targets) -->
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-item active" data-tab="home" aria-current="page">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          <span data-i18n="nav_home">Home</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="insurance">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-plus" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M9 12h6"></path><path d="M12 9v6"></path></svg>
+          <span data-i18n="nav_insurance">Insurance</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="vault">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-heart" aria-hidden="true"><path d="M10.638 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v3.417"></path><path d="M14.62 18.8A2.25 2.25 0 1 1 18 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z"></path></svg>
+          <span data-i18n="nav_vault">Vault</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="schemes">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span data-i18n="nav_schemes">Schemes</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="settings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <span data-i18n="nav_settings">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Sheet / Modal Container -->
+      <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-sheet">
+          <div class="modal-handle" aria-hidden="true"></div>
+          <div class="modal-header">
+            <h2 id="modal-title" class="modal-title">Details</h2>
+            <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close modal">✕</button>
+          </div>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
+
+      <!-- Profile Switcher Modal -->
+      <div id="profile-switcher-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="switcher-title">
+        <div class="modal-sheet">
+          <div class="modal-handle" aria-hidden="true"></div>
+          <div class="modal-header">
+            <h2 id="switcher-title" class="modal-title" data-i18n="switch_profile">Switch Family Profile</h2>
+            <button type="button" id="switcher-close-btn" class="modal-close" aria-label="Close profile switcher">✕</button>
+          </div>
+          <div id="switcher-body" class="modal-body"></div>
+        </div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="data.js?v=33"></script>
+  <script src="app.js?v=40"></script>
+</body>
+</html>
